@@ -20,13 +20,12 @@
 //     }
 //   }
 // }
-
 {
   "compilerOptions": {
     "target": "ESNext",
     "module": "NodeNext",
     "strict": true,
-    "verbatimModuleSyntax": true,
+    // "verbatimModuleSyntax": true,
     "skipLibCheck": true,
     "types": [
       "node"
@@ -44,6 +43,10 @@
     "outDir": ".vercel/output/functions/_api",
     "allowJs": true
   },
-  "include": ["src/**/*"],
-  "exclude": ["node_modules"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

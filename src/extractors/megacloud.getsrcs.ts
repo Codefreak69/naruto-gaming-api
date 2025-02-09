@@ -17,7 +17,7 @@ let arr = new Array(128).fill(void 0);
 let dateNow = Date.now();
 let content: string = "";
 
-function isDetached(buffer: ArrayBufferLike): boolean {
+function isDetached(buffer: ArrayBuffer): boolean {
   if (buffer.byteLength === 0) {
     const formatted = util.format(buffer);
     return formatted.includes("detached");
@@ -177,6 +177,7 @@ function isNull(test: any) {
 function getDataView() {
   return (dataView =
     dataView === null ||
+    // @ts-ignore
     isDetached(dataView.buffer) ||
     dataView.buffer !== wasm.memory.buffer
       ? new DataView(wasm.memory.buffer)
