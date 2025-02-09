@@ -13,6 +13,7 @@ import {
   cacheControlMiddleWare,
 } from "./middleware/cache.js";
 import { narutoGamingRouter } from "./routes/narutogaming.js";
+import { handle } from "@hono/node-server/vercel";
 
 config();
 
@@ -76,4 +77,4 @@ console.log(
   `OpenAPI documentation is available at http://localhost:${PORT}/api/v1/doc`
 );
 
-export default app;
+export default handle(app);

@@ -30,9 +30,10 @@
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",
-    "@types/node": "^20.11.17",
+    "@types/node": "^22.13.1",
     "@typescript-eslint/eslint-plugin": "^8.23.0",
     "@typescript-eslint/parser": "^8.23.0",
+    "@vercel/node": "^5.1.2",
     "eslint": "^9.19.0",
     "prettier": "^3.4.2",
     "tsx": "^4.7.1",
