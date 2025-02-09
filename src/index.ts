@@ -1,5 +1,5 @@
-// import { serve } from "@hono/node-server";
-import "module-alias/register";
+import { serve } from "@hono/node-server";
+import "module-alias/register.js";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { handle } from "@hono/node-server/vercel";
 import { swaggerUI } from "@hono/swagger-ui";
