@@ -2,7 +2,7 @@ import {
   ACCEPT_ENCODING_HEADER,
   ACCEPT_HEADER,
   USER_AGENT_HEADER,
-} from "@/utils/constant.ts";
+} from "@/utils/constant.js";
 import axios, { AxiosError, type AxiosRequestConfig } from "axios";
 
 const clientConfig: AxiosRequestConfig = {

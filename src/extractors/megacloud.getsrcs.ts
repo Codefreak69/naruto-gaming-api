@@ -1,11 +1,11 @@
-// solution inspired from https://github.com/drblgn/rabbit_wasm/blob/main/rabbit.ts
+// solution inspired from https://github.com/drblgn/rabbit_wasm/blob/main/rabbit.js
 
 import util from "util";
 import CryptoJS from "crypto-js";
 import { webcrypto } from "crypto";
-import { SRC_BASE_URL, USER_AGENT_HEADER } from "@/utils/constant.ts";
-import { decoded_png } from "./megacloud.decodedong.ts";
-import type { extractedSrc, unencryptedSrc } from "./megacloud.ts";
+import { SRC_BASE_URL, USER_AGENT_HEADER } from "@/utils/constant.js";
+import { decoded_png } from "./megacloud.decodedong.js";
+import type { extractedSrc, unencryptedSrc } from "./megacloud.js";
 
 const embed_url = "https://megacloud.tv/embed-2/e-1/";
 const referrer = SRC_BASE_URL;

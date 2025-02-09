@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { ScrapedAnimeCategorySchema } from "./animeCategory.ts";
-import { AZListSortOptionsSchema } from "../anime.ts";
+import { ScrapedAnimeCategorySchema } from "./animeCategory.js";
+import { AZListSortOptionsSchema } from "../anime.js";
 
 export const ScrapedAnimeAZListSchema = ScrapedAnimeCategorySchema.pick({
   animes: true,

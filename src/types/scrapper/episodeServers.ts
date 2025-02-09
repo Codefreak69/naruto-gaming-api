@@ -1,4 +1,4 @@
-import type { DubEpisode, RawEpisode, SubEpisode } from "../anime.ts";
+import type { DubEpisode, RawEpisode, SubEpisode } from "../anime.js";
 
 export type ScrapedEpisodeServers = {
   sub: SubEpisode[];

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AnimeSchema, Top10AnimeSchema } from "../anime.ts";
+import { AnimeSchema, Top10AnimeSchema } from "../anime.js";
 
 export const ScrapedAnimeCategorySchema = z.object({
   animes: z.array(AnimeSchema),

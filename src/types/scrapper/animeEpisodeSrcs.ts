@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IntroSchema, SubtitleSchema, VideoSchema } from "../extractors.ts";
+import { IntroSchema, SubtitleSchema, VideoSchema } from "../extractors.js";
 
 // export type ScrapedAnimeEpisodesSources = {
 //   headers?: {

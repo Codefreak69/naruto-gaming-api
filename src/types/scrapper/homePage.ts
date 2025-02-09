@@ -8,8 +8,8 @@ import {
   TopAiringAnimeSchema,
   TopUpcomingAnimeSchema,
   TrendingAnimeSchema,
-} from "../anime.ts";
-import { ScrapedAnimeCategorySchema } from "./animeCategory.ts";
+} from "../anime.js";
+import { ScrapedAnimeCategorySchema } from "./animeCategory.js";
 
 export const ScrapedHomePageSchema = ScrapedAnimeCategorySchema.pick({
   genres: true,

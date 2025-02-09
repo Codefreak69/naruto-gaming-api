@@ -1,4 +1,4 @@
-import type { Video } from "@/types/extractors.ts";
+import type { Video } from "@/types/extractors.js";
 import axios from "axios";
 import { load, type CheerioAPI } from "cheerio";
 

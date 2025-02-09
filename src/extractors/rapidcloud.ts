@@ -1,5 +1,5 @@
-import type { Intro, Subtitle, Video } from "@/types/extractors.ts";
-import { substringAfter, substringBefore } from "@/utils/cheerio-methods.ts";
+import type { Intro, Subtitle, Video } from "@/types/extractors.js";
+import { substringAfter, substringBefore } from "@/utils/cheerio-methods.js";
 import axios from "axios";
 import CryptoJS from "crypto-js";
 

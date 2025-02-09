@@ -1,20 +1,20 @@
 import axios from "axios";
 import { load, type CheerioAPI } from "cheerio";
 
-import { Servers, type AnimeServers } from "@/types/anime.ts";
-import type { ScrapedAnimeEpisodesSources } from "@/types/scrapper/animeEpisodeSrcs.ts";
-import MegaCloud from "@/extractors/megacloud.ts";
-import StreamSB from "@/extractors/streamsb.ts";
-import StreamTape from "@/extractors/streamtape.ts";
-import RapidCloud from "@/extractors/rapidcloud.ts";
+import { Servers, type AnimeServers } from "@/types/anime.js";
+import type { ScrapedAnimeEpisodesSources } from "@/types/scrapper/animeEpisodeSrcs.js";
+import MegaCloud from "@/extractors/megacloud.js";
+import StreamSB from "@/extractors/streamsb.js";
+import StreamTape from "@/extractors/streamtape.js";
+import RapidCloud from "@/extractors/rapidcloud.js";
 import {
   SRC_AJAX_URL,
   SRC_BASE_URL,
   USER_AGENT_HEADER,
-} from "@/utils/constant.ts";
-import { client } from "@/config/client.ts";
-import { retrieveServerId } from "@/utils/cheerio-methods.ts";
-import { HiAnimeError } from "@/utils/error.ts";
+} from "@/utils/constant.js";
+import { client } from "@/config/client.js";
+import { retrieveServerId } from "@/utils/cheerio-methods.js";
+import { HiAnimeError } from "@/utils/error.js";
 
 // vidtreaming -> 4
 // rapidcloud  -> 1

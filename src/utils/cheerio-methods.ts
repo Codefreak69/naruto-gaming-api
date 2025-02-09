@@ -1,13 +1,13 @@
 import type { CheerioAPI, SelectorType } from "cheerio";
-import { HiAnimeError } from "./error.ts";
-import { SEARCH_PAGE_FILTERS } from "./constant.ts";
+import { HiAnimeError } from "./error.js";
+import { SEARCH_PAGE_FILTERS } from "./constant.js";
 import type {
   Anime,
   MostPopularAnime,
   Top10Anime,
   Top10AnimeTimePeriod,
-} from "@/types/anime.ts";
-import type { FilterKeys } from "@/types/animeSearch.ts";
+} from "@/types/anime.js";
+import type { FilterKeys } from "@/types/animeSearch.js";
 
 export const extractAnimes = (
   $: CheerioAPI,

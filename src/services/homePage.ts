@@ -1,12 +1,12 @@
-import { client } from "@/config/client.ts";
-import type { ScrapedHomePage } from "@/types/scrapper/homePage.ts";
+import { client } from "@/config/client.js";
+import type { ScrapedHomePage } from "@/types/scrapper/homePage.js";
 import {
   extractAnimes,
   extractMostPopularAnimes,
   extractTop10Animes,
-} from "@/utils/cheerio-methods.ts";
-import { SRC_HOME_URL } from "@/utils/constant.ts";
-import { HiAnimeError } from "@/utils/error.ts";
+} from "@/utils/cheerio-methods.js";
+import { SRC_HOME_URL } from "@/utils/constant.js";
+import { HiAnimeError } from "@/utils/error.js";
 import { load, type CheerioAPI, type SelectorType } from "cheerio";
 
 /**
