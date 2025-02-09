@@ -1,21 +1,18 @@
-import https from "https";
 import { serve } from "@hono/node-server";
+import { serveStatic } from "@hono/node-server/serve-static";
 import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import { Hono } from "hono";
 import { config } from "dotenv";
 import { logger } from "hono/logger";
-import type { NarutoGamingAPIVariables } from "./config/variables.js";
 import corsConfig from "./config/cors.js";
+import { errorHandler, notFoundHandler } from "./config/errorHandler.js";
+import { ratelimit } from "./config/ratelimit.js";
+import type { NarutoGamingAPIVariables } from "./config/variables.js";
 import {
   cacheConfigSetter,
   cacheControlMiddleWare,
 } from "./middleware/cache.js";
-import { serveStatic } from "@hono/node-server/serve-static";
-import { ratelimit } from "./config/ratelimit.js";
 import { narutoGamingRouter } from "./routes/narutogaming.js";
-import { errorHandler, notFoundHandler } from "./config/errorHandler.js";
-import { handle } from "hono/vercel";
 
 config();
 
@@ -75,50 +72,8 @@ app.get("/api/v1/doc", swaggerUI({ url: "/swagger.json" }));
 
 console.log(`Server is running on http://localhost:${PORT}`);
 
-// NOTE: this env is "required" for vercel deployments
-if (!Boolean(process.env?.ANIWATCH_API_VERCEL_DEPLOYMENT)) {
-  serve({
-    port: PORT,
-    fetch: app.fetch,
-  }).addListener("listening", () =>
-    console.info(
-      "\x1b[1;36m" + `naruto-gaming-api at http://localhost:${PORT}` + "\x1b[0m"
-    )
-  );
-
-  // // NOTE: remove the `if` block below for personal deployments
-  // if (ISNT_PERSONAL_DEPLOYMENT) {
-  //   const interval = 9 * 60 * 1000; // 9mins
-
-  //   // don't sleep
-  //   setInterval(() => {
-  //     console.log("aniwatch-api HEALTH_CHECK at", new Date().toISOString());
-  //     https
-  //       .get(`https://${ANIWATCH_API_HOSTNAME}/health`)
-  //       .on("error", (err) => {
-  //         console.error(err.message);
-  //       });
-  //   }, interval);
-  // }
-} else {
-  serve({
-    fetch: app.fetch,
-    port: PORT,
-  });
-}
-
-console.log(`Server is running on http://localhost:${PORT}`);
-console.log(
-  `Swagger UI is available at http://localhost:${PORT}/api/v1/swagger`
-);
 console.log(
   `OpenAPI documentation is available at http://localhost:${PORT}/api/v1/doc`
 );
 
-const handler = handle(app);
-
-export const GET = handler;
-export const POST = handler;
-export const PATCH = handler;
-export const PUT = handler;
-export const OPTIONS = handler;
+export default app;
