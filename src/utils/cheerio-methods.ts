@@ -6,8 +6,8 @@ import type {
   MostPopularAnime,
   Top10Anime,
   Top10AnimeTimePeriod,
-} from "@/types/anime.js";
-import type { FilterKeys } from "@/types/animeSearch.js";
+} from "../types/anime.js";
+import type { FilterKeys } from "../types/animeSearch.js";
 
 export const extractAnimes = (
   $: CheerioAPI,

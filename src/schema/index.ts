@@ -1,5 +1,5 @@
-import { ScrapedAnimeEpisodesSourcesSchema } from "@/types/scrapper/animeEpisodeSrcs.js";
-import { ScrapedHomePageSchema } from "@/types/scrapper/homePage.js";
+import { ScrapedAnimeEpisodesSourcesSchema } from "../types/scrapper/animeEpisodeSrcs.js";
+import { ScrapedHomePageSchema } from "../types/scrapper/homePage.js";
 import { z } from "zod";
 
 const BaseResponseSchema = z.object({

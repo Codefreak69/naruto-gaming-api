@@ -1,4 +1,4 @@
-import { AZ_LIST_SORT_OPTIONS } from "@/utils/constant.js";
+import { AZ_LIST_SORT_OPTIONS } from "../utils/constant.js";
 import { z } from "zod";
 
 // Base Anime Schema

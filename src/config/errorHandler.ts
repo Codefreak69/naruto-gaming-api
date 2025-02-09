@@ -1,4 +1,4 @@
-import { HiAnimeError } from "@/utils/error.js";
+import { HiAnimeError } from "../utils/error.js";
 import type { ErrorHandler, NotFoundHandler } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 

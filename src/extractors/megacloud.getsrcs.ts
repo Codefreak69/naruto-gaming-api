@@ -3,7 +3,7 @@
 import util from "util";
 import CryptoJS from "crypto-js";
 import { webcrypto } from "crypto";
-import { SRC_BASE_URL, USER_AGENT_HEADER } from "@/utils/constant.js";
+import { SRC_BASE_URL, USER_AGENT_HEADER } from "../utils/constant.js";
 import { decoded_png } from "./megacloud.decodedong.js";
 import type { extractedSrc, unencryptedSrc } from "./megacloud.js";
 

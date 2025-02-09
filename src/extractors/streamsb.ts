@@ -1,5 +1,5 @@
-import type { Video } from "@/types/extractors.js";
-import { USER_AGENT_HEADER } from "@/utils/constant.js";
+import type { Video } from "../types/extractors.js";
+import { USER_AGENT_HEADER } from "../utils/constant.js";
 import axios from "axios";
 
 class StreamSB {

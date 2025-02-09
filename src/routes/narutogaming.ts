@@ -1,19 +1,19 @@
-import type { NarutoGamingAPIVariables } from "@/config/variables.js";
-import { getHomePage } from "@/controllers/homePage.js";
+import type { NarutoGamingAPIVariables } from "../config/variables.js";
+import { getHomePage } from "../controllers/homePage.js";
 import {
   BaseResponseSchema,
   EpisodeSourcesResponseSchema,
   HomeResponseSchema,
-} from "@/schema/index.js";
-import { type ScrapedHomePage } from "@/types/scrapper/homePage.js";
+} from "../schema/index.js";
+import { type ScrapedHomePage } from "../types/scrapper/homePage.js";
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";
 import { cache } from "../config/cache.js";
 import {
   ScrapedAnimeEpisodesSourcesSchema,
   type ScrapedAnimeEpisodesSources,
-} from "@/types/scrapper/animeEpisodeSrcs.js";
-import { getAnimeEpisodeSourcesData } from "@/services/animeEpisodeSrcs.js";
-import { AnimeServersSchema, type AnimeServers } from "@/types/anime.js";
+} from "../types/scrapper/animeEpisodeSrcs.js";
+import { getAnimeEpisodeSourcesData } from "../services/animeEpisodeSrcs.js";
+import { AnimeServersSchema, type AnimeServers } from "../types/anime.js";
 
 const narutoGamingRouter = new OpenAPIHono<{
   Variables: NarutoGamingAPIVariables;
