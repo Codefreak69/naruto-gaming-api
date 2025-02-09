@@ -1,5 +1,5 @@
 import { serve } from "@hono/node-server";
-import "module-alias/register.js";
+// import "module-alias/register.js";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
