@@ -2,7 +2,7 @@ import axios from "axios";
 import crypto from "crypto";
 
 import { getSources } from "./megacloud.getsrcs.js";
-import { HiAnimeError } from "@/utils/error.js";
+import { HiAnimeError } from "../utils/error.js";
 
 // https://megacloud.tv/embed-2/e-1/dBqCr5BcOhnD?k=1
 

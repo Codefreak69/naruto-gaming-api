@@ -1,5 +1,5 @@
 import { config } from "dotenv";
-import { NarutoGamingAPICache } from "@/config/cache.js";
+import { NarutoGamingAPICache } from "../config/cache.js";
 import type { MiddlewareHandler } from "hono";
 
 config();

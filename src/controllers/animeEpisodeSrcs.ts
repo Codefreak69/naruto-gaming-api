@@ -1,6 +1,6 @@
-import { getAnimeEpisodeSourcesData } from "@/services/animeEpisodeSrcs.js";
-import { Servers, type AnimeServers } from "@/types/anime.js";
-import { HiAnimeError } from "@/utils/error.js";
+import { getAnimeEpisodeSourcesData } from "../services/animeEpisodeSrcs.js";
+import { Servers, type AnimeServers } from "../types/anime.js";
+import { HiAnimeError } from "../utils/error.js";
 import type { Context } from "hono";
 
 export async function getAnimeEpisodeSourcesController(c: Context) {
