@@ -99,12 +99,12 @@ if (!Boolean(process.env?.ANIWATCH_API_VERCEL_DEPLOYMENT)) {
   //       });
   //   }, interval);
   // }
+} else {
+  serve({
+    fetch: app.fetch,
+    port: PORT,
+  });
 }
-
-// serve({
-//   fetch: app.fetch,
-//   port: PORT,
-// });
 
 console.log(`Server is running on http://localhost:${PORT}`);
 console.log(
