@@ -1,3 +1,4 @@
+import https from "https";
 import { serve } from "@hono/node-server";
 import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
@@ -73,10 +74,37 @@ app.get("/api/v1/doc", swaggerUI({ url: "/swagger.json" }));
 
 console.log(`Server is running on http://localhost:${PORT}`);
 
-serve({
-  fetch: app.fetch,
-  port: PORT,
-});
+// NOTE: this env is "required" for vercel deployments
+if (!Boolean(process.env?.ANIWATCH_API_VERCEL_DEPLOYMENT)) {
+  serve({
+    port: PORT,
+    fetch: app.fetch,
+  }).addListener("listening", () =>
+    console.info(
+      "\x1b[1;36m" + `naruto-gaming-api at http://localhost:${PORT}` + "\x1b[0m"
+    )
+  );
+
+  // // NOTE: remove the `if` block below for personal deployments
+  // if (ISNT_PERSONAL_DEPLOYMENT) {
+  //   const interval = 9 * 60 * 1000; // 9mins
+
+  //   // don't sleep
+  //   setInterval(() => {
+  //     console.log("aniwatch-api HEALTH_CHECK at", new Date().toISOString());
+  //     https
+  //       .get(`https://${ANIWATCH_API_HOSTNAME}/health`)
+  //       .on("error", (err) => {
+  //         console.error(err.message);
+  //       });
+  //   }, interval);
+  // }
+}
+
+// serve({
+//   fetch: app.fetch,
+//   port: PORT,
+// });
 
 console.log(`Server is running on http://localhost:${PORT}`);
 console.log(
@@ -85,3 +113,5 @@ console.log(
 console.log(
   `OpenAPI documentation is available at http://localhost:${PORT}/api/v1/doc`
 );
+
+export default app;
