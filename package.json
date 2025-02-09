@@ -2,7 +2,18 @@
   "name": "naruto-gaming-api",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "vercel-build": "echo \"Hello\"",
+    "healthcheck": "curl -f http://localhost:4000/health"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Codefreak69/naruto-gaming-api"
+  },
+  "author": {
+    "name": "Codefreak69",
+    "email": "iamvikashkumar30@gmail.com"
   },
   "dependencies": {
     "@hono/node-server": "^1.13.8",
