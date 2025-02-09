@@ -6,7 +6,7 @@
     "start": "vercel dev",
     "vercel-build": "tsc",
     "deploy": "vercel deploy --prod",
-    "healthcheck": "curl -f http://localhost:4000/health"
+    "healthcheck": "curl -f http://localhost:3000/health"
   },
   "repository": {
     "type": "git",
