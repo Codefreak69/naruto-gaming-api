@@ -1,15 +1,15 @@
 {
-  "version": 2,
-  "builds": [
+  "rewrites": [
     {
-      "src": "src/index.ts",
-      "use": "@vercel/node"
+      "source": "/src/(.*)",
+      "destination": "/src"
     }
   ],
-  "routes": [
+  "redirects": [
     {
-      "src": "/(.*)",
-      "dest": "src/index.ts"
+      "source": "/",
+      "destination": "/src",
+      "permanent": false
     }
   ]
 }

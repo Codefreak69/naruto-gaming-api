@@ -15,6 +15,7 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { ratelimit } from "./config/ratelimit.js";
 import { narutoGamingRouter } from "./routes/narutogaming.js";
 import { errorHandler, notFoundHandler } from "./config/errorHandler.js";
+import { handle } from "hono/vercel";
 
 config();
 
@@ -114,4 +115,10 @@ console.log(
   `OpenAPI documentation is available at http://localhost:${PORT}/api/v1/doc`
 );
 
-export default app;
+const handler = handle(app);
+
+export const GET = handler;
+export const POST = handler;
+export const PATCH = handler;
+export const PUT = handler;
+export const OPTIONS = handler;
