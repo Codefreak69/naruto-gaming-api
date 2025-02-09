@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "start": "vercel dev",
-    "deploy": "vercel",
+    "vercel-build": "tsc",
+    "deploy": "vercel deploy --prod",
     "healthcheck": "curl -f http://localhost:4000/health"
   },
   "repository": {
