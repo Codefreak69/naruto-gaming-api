@@ -4,16 +4,12 @@
     {
       "src": "index.ts",
       "use": "@vercel/node"
-    },
-    {
-      "src": "public/**",
-      "dest": "public"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "/index.ts"
+      "dest": "index.ts"
     }
   ]
 }
