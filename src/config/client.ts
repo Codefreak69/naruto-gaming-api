@@ -12,6 +12,7 @@ const clientConfig: AxiosRequestConfig = {
     Accept: ACCEPT_HEADER,
     "User-Agent": USER_AGENT_HEADER,
     "Accept-Encoding": ACCEPT_ENCODING_HEADER,
+    "Access-Control-Allow-Origin": "*",
   },
 };
 

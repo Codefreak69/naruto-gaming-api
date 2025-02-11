@@ -28,11 +28,12 @@ const app = new OpenAPIHono<{ Variables: NarutoGamingAPIVariables }>();
 app.use(logger());
 app.use(corsConfig);
 app.use(cacheControlMiddleWare);
+app.use(ratelimit);
 
-const ISNT_PERSONAL_DEPLOYMENT = Boolean(ANIWATCH_API_HOSTNAME);
-if (ISNT_PERSONAL_DEPLOYMENT) {
-  app.use(ratelimit);
-}
+// const ISNT_PERSONAL_DEPLOYMENT = Boolean(ANIWATCH_API_HOSTNAME);
+// if (ISNT_PERSONAL_DEPLOYMENT) {
+//   app.use(ratelimit);
+// }
 
 app.use("/", serveStatic({ root: "public" }));
 app.get("/health", (c) =>
