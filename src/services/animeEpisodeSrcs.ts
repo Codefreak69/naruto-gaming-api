@@ -33,8 +33,8 @@ async function _getAnimeEpisodeSources(
       case Servers.VidCloud:
         return {
           // disabled for the timebeing
-          // ...(await new MegaCloud().extract(serverUrl)),
-          ...(await new MegaCloud().extract2(serverUrl)),
+          ...(await new MegaCloud().extract(serverUrl)),
+          // ...(await new MegaCloud().extract2(serverUrl)),
         };
       case Servers.StreamSB:
         return {
