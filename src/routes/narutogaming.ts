@@ -15,7 +15,7 @@ import {
 } from "../types/scrapper/animeEpisodeSrcs.js";
 import { getAnimeEpisodeSourcesData } from "../services/animeEpisodeSrcs.js";
 import { AnimeServersSchema, type AnimeServers } from "../types/anime.js";
-import { getAnimeAboutInfo } from "@/controllers/animeAboutInfo.js";
+import { getAnimeAboutInfo } from "../controllers/animeAboutInfo.js";
 import { ScrapedAnimeAboutInfo } from "@/types/scrapper/animeAboutInfo.js";
 
 const narutoGamingRouter = new OpenAPIHono<{
@@ -63,11 +63,11 @@ const homeRoute = createRoute({
 
 const animeAboutInfoRoute = createRoute({
   method: "get",
-  path: "/anime/:animeId",
+  path: "/anime",
   parameters: [
     {
       name: "animeId",
-      in: "path",
+      in: "query",
       description: "Anime id",
       required: true,
       schema: { type: "string" },
