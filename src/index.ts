@@ -1,6 +1,5 @@
-import { serve } from "@hono/node-server";
-import "module-alias/register.js";
 import { serveStatic } from "@hono/node-server/serve-static";
+import { handle } from "@hono/node-server/vercel";
 import { swaggerUI } from "@hono/swagger-ui";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { config } from "dotenv";
@@ -14,7 +13,6 @@ import {
   cacheControlMiddleWare,
 } from "./middleware/cache.js";
 import { narutoGamingRouter } from "./routes/narutogaming.js";
-import { handle } from "@hono/node-server/vercel";
 
 config();
 
