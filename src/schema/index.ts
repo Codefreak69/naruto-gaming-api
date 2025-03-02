@@ -1,4 +1,4 @@
-import { ScrapedAnimeAboutInfoSchema } from "@/types/scrapper/animeAboutInfo.js";
+import { ScrapedAnimeAboutInfoSchema } from "../types/scrapper/animeAboutInfo.js";
 import { ScrapedAnimeEpisodesSourcesSchema } from "../types/scrapper/animeEpisodeSrcs.js";
 import { ScrapedHomePageSchema } from "../types/scrapper/homePage.js";
 import { z } from "zod";

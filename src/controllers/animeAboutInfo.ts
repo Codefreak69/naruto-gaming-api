@@ -35,6 +35,7 @@ export async function getAnimeAboutInfo(
 ): Promise<ScrapedAnimeAboutInfo> {
   try {
     const animeId = c.req.query("animeId");
+    console.log("ANIME ID: ", animeId);
 
     if (
       !animeId ||
