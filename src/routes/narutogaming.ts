@@ -1,6 +1,7 @@
 import type { NarutoGamingAPIVariables } from "../config/variables.js";
 import { getHomePage } from "../controllers/homePage.js";
 import {
+  AnimeAboutInfoResponseSchema,
   BaseResponseSchema,
   EpisodeSourcesResponseSchema,
   HomeResponseSchema,
@@ -14,12 +15,13 @@ import {
 } from "../types/scrapper/animeEpisodeSrcs.js";
 import { getAnimeEpisodeSourcesData } from "../services/animeEpisodeSrcs.js";
 import { AnimeServersSchema, type AnimeServers } from "../types/anime.js";
+import { getAnimeAboutInfo } from "@/controllers/animeAboutInfo.js";
+import { ScrapedAnimeAboutInfo } from "@/types/scrapper/animeAboutInfo.js";
 
 const narutoGamingRouter = new OpenAPIHono<{
   Variables: NarutoGamingAPIVariables;
 }>();
 
-// Welcome route definition
 const welcomeRoute = createRoute({
   method: "get",
   path: "",
@@ -51,6 +53,42 @@ const homeRoute = createRoute({
       content: {
         "application/json": {
           schema: HomeResponseSchema,
+        },
+      },
+    },
+  },
+});
+
+// Anime About infor route definition
+
+const animeAboutInfoRoute = createRoute({
+  method: "get",
+  path: "/anime/:animeId",
+  parameters: [
+    {
+      name: "animeId",
+      in: "path",
+      description: "Anime id",
+      required: true,
+      schema: { type: "string" },
+    },
+  ],
+  tags: ["Naruto Gaming Anime"],
+  summary: "Get anime about info",
+  description: "Retrieves the anime about info with caching",
+  query: {
+    animeId: {
+      description: "Anime id",
+      required: true,
+      schema: { type: "string" },
+    },
+  },
+  responses: {
+    200: {
+      description: "Successful response with anime about info",
+      content: {
+        "application/json": {
+          schema: AnimeAboutInfoResponseSchema,
         },
       },
     },
@@ -129,6 +167,17 @@ narutoGamingRouter.openapi(homeRoute, async (c) => {
   const cacheConfig = c.get("CACHE_CONFIG");
   const data = await cache.getOrSet<ScrapedHomePage>(
     getHomePage,
+    cacheConfig.key,
+    cacheConfig.duration
+  );
+  return c.json({ success: true, data }, { status: 200 });
+});
+
+narutoGamingRouter.openapi(animeAboutInfoRoute, async (c) => {
+  const cacheConfig = c.get("CACHE_CONFIG");
+
+  const data = await cache.getOrSet<ScrapedAnimeAboutInfo>(
+    async () => getAnimeAboutInfo(c),
     cacheConfig.key,
     cacheConfig.duration
   );
